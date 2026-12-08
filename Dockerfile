@@ -1,4 +1,4 @@
-FROM golang:1.27-alpine3.24 as builder
+FROM golang:1.27-alpine3.25 as builder
 
 RUN set -x \
  && apk --no-cache add git make \
@@ -6,7 +6,7 @@ RUN set -x \
  && cd /go/src/github.com/percona/mongodb_exporter \
  && make build
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 LABEL maintainer "NoEnv"
 LABEL version "0.55.0"
